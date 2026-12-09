@@ -10,4 +10,4 @@ export const caminho = (arquivo: string) => `${import.meta.env.BASE_URL.replace(
 // A chave NÃO é o email: ela só diz ao Web3Forms para qual email mandar, e pode ficar pública.
 // Pegue a sua em https://web3forms.com (digita o email lá e a chave chega na caixa de entrada).
 // Vazio = o formulário aparece desligado, com um aviso.
-export const WEB3FORMS_CHAVE = '';
+export const WEB3FORMS_CHAVE = 'd7447d19-ee89-4503-b293-7b678f865c16';
