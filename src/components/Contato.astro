@@ -1,0 +1,92 @@
+---
+// Formulário de sugestões e reclamações. Vai direto para o email do Vítor pelo Web3Forms;
+// a página e a requisição só levam a chave do formulário, nunca o email.
+import { WEB3FORMS_CHAVE } from '../config';
+import TituloSecao from './TituloSecao.astro';
+const tipos = ['Sugestão', 'Reclamação', 'Problema', 'Outro'];
+---
+<section id="contato" class="mx-auto max-w-[820px] px-6 pt-20 sm:pt-[110px]">
+  <TituloSecao kicker="Fale com a gente" titulo="Sugestão, reclamação ou ideia?"
+    apoio="Conte o que você achou do Apertô ou o que faltou nele. Toda mensagem é lida." />
+
+  <form id="contato-form" class="grid gap-5 rounded-3xl border border-linha bg-cartao p-6 sm:p-8" data-chave={WEB3FORMS_CHAVE} data-revelar>
+    <fieldset>
+      <legend class="mb-2.5 text-sm font-semibold text-tinta-2">Sobre o quê?</legend>
+      <div class="flex flex-wrap gap-2">
+        {tipos.map((tipo, i) => (
+          <label class="cursor-pointer">
+            <input class="peer sr-only" type="radio" name="tipo" value={tipo} checked={i === 0} />
+            <span class="inline-block rounded-full border border-linha bg-papel px-4 py-2 text-[15px] font-semibold transition-colors peer-checked:border-tinta peer-checked:bg-tinta peer-checked:text-papel peer-focus-visible:outline-3 peer-focus-visible:outline-azul">{tipo}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <label class="grid gap-2">
+      <span class="text-sm font-semibold text-tinta-2">Mensagem</span>
+      <textarea name="mensagem" required minlength="5" maxlength="4000" rows="5" placeholder="Escreva aqui…"
+        class="resize-y rounded-xl border border-linha bg-papel px-4 py-3 outline-none focus:border-tinta"></textarea>
+    </label>
+
+    <label class="grid gap-2">
+      <span class="text-sm font-semibold text-tinta-2">Seu email <span class="font-normal">(opcional, só se quiser resposta)</span></span>
+      <input name="email" type="email" maxlength="200" placeholder="voce@exemplo.com" autocomplete="email"
+        class="rounded-xl border border-linha bg-papel px-4 py-3 outline-none focus:border-tinta" />
+    </label>
+
+    <!-- armadilha para robôs: pessoas não veem este campo -->
+    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button type="submit" class="tecla cursor-pointer disabled:cursor-wait disabled:opacity-70">Enviar mensagem</button>
+      <p id="contato-status" class="text-[15px] text-tinta-2" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  // Manda a mensagem para o Web3Forms (que entrega no email cadastrado na chave)
+  const form = document.getElementById('contato-form') as HTMLFormElement;
+  const status = document.getElementById('contato-status')!;
+  const botao = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  const chave = form.dataset.chave;
+
+  if (!chave) {
+    botao.disabled = true;
+    status.textContent = 'O formulário ainda não está ligado.';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!chave) return;
+    const dados = new FormData(form);
+    if (dados.get('botcheck')) return; // robô
+    botao.disabled = true;
+    status.textContent = 'Enviando…';
+    status.className = 'text-[15px] text-tinta-2';
+    try {
+      const resposta = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: chave,
+          subject: `Apertô: ${dados.get('tipo')}`,
+          from_name: 'Site do Apertô',
+          tipo: dados.get('tipo'),
+          mensagem: dados.get('mensagem'),
+          email: dados.get('email') || 'não informado',
+        }),
+      });
+      const resultado = await resposta.json().catch(() => ({}));
+      if (!resposta.ok || !resultado.success) throw new Error(resultado.message || `HTTP ${resposta.status}`);
+      form.reset();
+      status.textContent = 'Recebido, obrigado! 🙌';
+      status.className = 'text-[15px] font-semibold text-green-700';
+    } catch {
+      status.textContent = 'Não deu para enviar agora. Tente de novo daqui a pouco.';
+      status.className = 'text-[15px] font-semibold text-red-700';
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>
