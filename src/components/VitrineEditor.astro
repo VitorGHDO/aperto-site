@@ -1,25 +1,30 @@
 ---
-// Vídeo curto do editor: cria um botão, dá nome, ícone e cor, e arrasta para outro lugar.
+// Vídeo do editor: cria um botão, dá nome, ícone e cor, e arrasta para outro lugar.
+// O texto fica em cima e o vídeo ocupa a largura toda, para dar para ler a tela.
 import { getImage } from 'astro:assets';
 import { caminho } from '../config';
-import editor from '../assets/img/editor.png';
-const poster = await getImage({ src: editor, width: 1440, format: 'webp' });
+import quadro from '../assets/img/editor-video.jpg';
+const poster = await getImage({ src: quadro, width: 1920, format: 'webp' });
 ---
-<section class="mx-auto grid max-w-pagina items-center gap-16 px-6 pt-20 sm:pt-[120px] lg:grid-cols-[0.8fr_1.2fr]">
-  <div data-revelar>
-    <p class="kicker">Editor no PC</p>
-    <h2>Monte tudo arrastando, sem escrever código.</h2>
-    <p class="mt-[18px] text-lg text-tinta-2">O editor abre no PC e mostra o celular ao lado. Escolha a ação, o ícone e a cor, arraste para trocar de lugar, e o celular muda na hora.</p>
-    <ul class="lista-check mt-6">
-      <li>Procurar o programa e o botão já ganha nome e ícone</li>
-      <li>Temas, fontes e estilos de botão</li>
-      <li>Páginas em pastas, várias grades, cópia da configuração</li>
-    </ul>
+<section class="mx-auto max-w-pagina px-6 pt-20 sm:pt-[120px]">
+  <div class="mb-12 grid items-end gap-x-16 gap-y-6 lg:grid-cols-2" data-revelar>
+    <div>
+      <p class="kicker">Editor no PC</p>
+      <h2>Monte tudo arrastando, sem escrever código.</h2>
+    </div>
+    <div>
+      <p class="text-lg text-tinta-2">O editor abre no PC e mostra o celular ao lado. Escolha a ação, o ícone e a cor, arraste para trocar de lugar, e o celular muda na hora.</p>
+      <ul class="lista-check mt-5">
+        <li>Procurar o programa e o botão já ganha nome e ícone</li>
+        <li>Temas, fontes e estilos de botão</li>
+        <li>Páginas em pastas, várias grades, cópia da configuração</li>
+      </ul>
+    </div>
   </div>
   <div class="janela-pc" data-revelar>
     <div class="barra-janela"><span></span><span></span><span></span></div>
     <video id="video-editor" class="block h-auto w-full bg-[#0f1115]" src={caminho('video/editor.mp4')} poster={poster.src}
-      width="1440" height="860" muted loop playsinline preload="none"
+      width="1920" height="1032" muted loop playsinline preload="none"
       aria-label="Vídeo: criando um botão Gravar no editor e arrastando para cima"></video>
   </div>
 </section>
