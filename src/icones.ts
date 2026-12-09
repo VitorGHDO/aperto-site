@@ -20,6 +20,8 @@ export const ICONES: Record<string, string> = {
   cronometro: 'M12 7a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M12 10v4l2 1 M10 3h4 M12 3v4',
   pasta: 'M3 6h6l2 2h10v11H3z',
   escudo: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',
+  busca: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4',
+  paleta: 'M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.5 1-1.5 2-1.5H18a3 3 0 0 0 3-3c0-5-4-9-9-9z M7.5 11.5h.01 M10.5 7.5h.01 M15.5 8.5h.01',
   'seta-esquerda': 'M15 5l-7 7 7 7',
   'seta-direita': 'M9 5l7 7-7 7',
 };

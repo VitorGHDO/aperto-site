@@ -1,32 +1,35 @@
 ---
 // Vídeo do editor: cria um botão, dá nome, ícone e cor, e arrasta para outro lugar.
-// O texto fica em cima e o vídeo ocupa a largura toda, para dar para ler a tela.
+// O vídeo ocupa a largura toda (para dar para ler a tela) e os destaques ficam embaixo.
 import { getImage } from 'astro:assets';
 import { caminho } from '../config';
+import TituloSecao from './TituloSecao.astro';
+import Icone from './Icone.astro';
 import quadro from '../assets/img/editor-video.jpg';
+const destaques = [
+  ['busca', 'Ícone e nome sozinhos', 'Procure o programa e o botão já vem com o nome e o ícone dele.'],
+  ['paleta', 'Temas e estilos', 'Temas, fontes e estilos de botão para combinar com a sua mesa.'],
+  ['pasta', 'Tudo organizado', 'Páginas em pastas, várias grades e cópia da configuração.'],
+];
 const poster = await getImage({ src: quadro, width: 1920, format: 'webp' });
 ---
 <section class="mx-auto max-w-pagina px-6 pt-20 sm:pt-[120px]">
-  <div class="mb-12 grid items-end gap-x-16 gap-y-6 lg:grid-cols-2" data-revelar>
-    <div>
-      <p class="kicker">Editor no PC</p>
-      <h2>Monte tudo arrastando, sem escrever código.</h2>
-    </div>
-    <div>
-      <p class="text-lg text-tinta-2">O editor abre no PC e mostra o celular ao lado. Escolha a ação, o ícone e a cor, arraste para trocar de lugar, e o celular muda na hora.</p>
-      <ul class="lista-check mt-5">
-        <li>Procurar o programa e o botão já ganha nome e ícone</li>
-        <li>Temas, fontes e estilos de botão</li>
-        <li>Páginas em pastas, várias grades, cópia da configuração</li>
-      </ul>
-    </div>
-  </div>
+  <TituloSecao kicker="Editor no PC" titulo="Monte tudo arrastando, sem escrever código."
+    apoio="O editor abre no PC e mostra o celular ao lado. Escolha a ação, o ícone e a cor, arraste para trocar de lugar, e o celular muda na hora." />
   <div class="janela-pc" data-revelar>
     <div class="barra-janela"><span></span><span></span><span></span></div>
     <video id="video-editor" class="block h-auto w-full bg-[#0f1115]" src={caminho('video/editor.mp4')} poster={poster.src}
       width="1920" height="1032" muted loop playsinline preload="none"
       aria-label="Vídeo: criando um botão Gravar no editor e arrastando para cima"></video>
   </div>
+  <ul class="mt-5 grid list-none gap-4 p-0 sm:grid-cols-3">
+    {destaques.map(([icone, titulo, texto]) => (
+      <li class="flex gap-4 rounded-[18px] border border-linha bg-cartao p-5" data-revelar>
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-tinta text-papel shadow-[0_3px_0_#000]"><Icone nome={icone} class="size-5" /></span>
+        <div><h3 class="text-base">{titulo}</h3><p class="mt-1 text-[15px] text-tinta-2">{texto}</p></div>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <script>
