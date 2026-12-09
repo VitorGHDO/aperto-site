@@ -1,0 +1,123 @@
+/* Estilo do site do Apertô.
+   Tailwind cuida do layout (classes direto no HTML); aqui ficam as cores, as fontes
+   e as peças com mais detalhe, como a "tecla" que afunda ao apertar. */
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/syne";
+
+@theme {
+  --color-papel: #f4f1ea;
+  --color-papel-2: #ebe6da;
+  --color-cartao: #fbfaf6;
+  --color-tinta: #17150f;
+  --color-tinta-2: #57524a;
+  --color-linha: #dcd5c6;
+  --color-azul: #3b74f0;
+  --font-titulo: "Syne Variable", "Segoe UI", system-ui, sans-serif;
+  --font-corpo: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --container-pagina: 1160px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; }
+  body { @apply bg-papel text-tinta font-corpo antialiased; overflow-x: clip; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { @apply font-titulo; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Tecla: botão principal que afunda ao apertar */
+  .tecla {
+    @apply inline-flex items-center gap-2.5 rounded-[14px] bg-tinta px-6 py-[15px] text-[17px] leading-none font-bold text-papel no-underline;
+    box-shadow: 0 5px 0 #000, 0 10px 24px rgb(23 21 15 / 0.18);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .tecla:hover { transform: translateY(1px); box-shadow: 0 4px 0 #000, 0 8px 20px rgb(23 21 15 / 0.18); }
+  .tecla:active { transform: translateY(5px); box-shadow: 0 0 0 #000, 0 2px 6px rgb(23 21 15 / 0.2); }
+  .tecla:focus-visible { outline: 3px solid var(--color-azul); outline-offset: 4px; }
+  .tecla-pequena { @apply rounded-[11px] px-4 py-2.5 text-[15px]; box-shadow: 0 4px 0 #000; }
+  .tecla-pequena:hover { box-shadow: 0 3px 0 #000; }
+  .tecla-pequena:active { transform: translateY(4px); }
+  .tecla-clara { @apply bg-papel text-tinta; box-shadow: 0 5px 0 #b9b2a2; }
+  .tecla-clara:hover { box-shadow: 0 4px 0 #b9b2a2; }
+  .tecla-clara:active { box-shadow: 0 0 0 #b9b2a2; }
+
+  .kicker { @apply mb-3 text-[15px] font-bold text-azul; }
+
+  /* Lista com "check" em quadradinho escuro */
+  .lista-check { @apply m-0 grid list-none gap-2.5 p-0; }
+  .lista-check li { @apply relative pl-[30px]; }
+  .lista-check li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background: var(--color-tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f1ea' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 14px no-repeat;
+  }
+
+  /* Molduras: janela do PC e celular deitado */
+  .janela-pc { @apply overflow-hidden rounded-xl bg-[#0f1115]; box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 30px 60px -20px rgb(23 21 15 / 0.45); }
+  .barra-janela { @apply flex gap-1.5 bg-[#1a1d23] px-3 py-2.5; }
+  .barra-janela span { @apply size-2.5 rounded-full bg-[#3a3f48]; }
+  .celular { @apply overflow-hidden rounded-[30px] border-10 border-[#0b0c0f] bg-[#0b0c0f]; box-shadow: 0 30px 60px -18px rgb(23 21 15 / 0.55); }
+  .celular img { border-radius: 18px; }
+
+  /* Ícone em quadradinho colorido que "afunda" (cor em --c) */
+  .icone-tecla {
+    @apply grid place-items-center text-white;
+    background: var(--c);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--c), #000 30%);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  /* Perguntas */
+  .perguntas summary { @apply flex cursor-pointer list-none justify-between gap-4 py-[22px] text-lg font-bold; }
+  .perguntas summary::-webkit-details-marker { display: none; }
+  .perguntas summary::after { content: "+"; @apply text-[26px] leading-none font-normal text-tinta-2; transition: rotate 0.2s; }
+  .perguntas details[open] summary::after { rotate: 45deg; }
+  .perguntas details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.3s, content-visibility 0.3s allow-discrete; }
+  .perguntas details[open]::details-content { block-size: auto; }
+}
+
+/* Abre/fecha das perguntas com altura animada */
+:root { interpolate-size: allow-keywords; }
+
+/* Pontinhos no fundo do topo, sumindo nas bordas */
+.hero-pontos::before {
+  content: "";
+  position: absolute;
+  inset: -40px -10vw 0;
+  z-index: -1;
+  background: radial-gradient(circle, rgb(23 21 15 / 0.22) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 70% at 70% 45%, #000 20%, transparent 75%);
+}
+
+/* O celular do topo flutua */
+@keyframes flutuar {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-10px); }
+}
+.flutuar { animation: flutuar 6s ease-in-out infinite; }
+.toque {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 65%);
+  animation: tocar 0.9s ease-out forwards;
+}
+@keyframes tocar { from { scale: 0.2; opacity: 1; } to { scale: 1.4; opacity: 0; } }
+
+/* Coisas que sobem ao entrar na tela (o script do Base.astro liga) */
+.js [data-revelar] { opacity: 0; transform: translateY(28px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flutuar { animation: none; }
+  .js [data-revelar] { opacity: 1; transform: none; }
+}

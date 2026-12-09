@@ -1,0 +1,45 @@
+---
+// Moldura de toda página: <head>, fontes, estilo e as animações ao rolar.
+import '../styles/global.css';
+import { caminho } from '../config';
+import capa from '../assets/img/painel-botoes.png';
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+const imagemSocial = new URL(capa.src, Astro.site).href;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content="Atalhos, mídia, soundboard, Discord e mixer de volume num toque. Pelo cabo ou pelo Wi‑Fi. Grátis para Windows." />
+    <meta property="og:image" content={imagemSocial} />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" href={caminho('logo.svg')} type="image/svg+xml" />
+    <!-- marca que o JavaScript está ligado (as animações de entrada só valem assim) -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Elementos com data-revelar sobem e aparecem quando entram na tela.
+      // Os que estão lado a lado (mesma grade) vêm em cascata.
+      import { animate, inView } from 'motion';
+
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!semMovimento) {
+        for (const el of document.querySelectorAll<HTMLElement>('[data-revelar]')) {
+          const irmaos = [...(el.parentElement?.children ?? [])].filter((c) => c.hasAttribute('data-revelar'));
+          const atraso = Math.min(irmaos.indexOf(el), 6) * 0.07;
+          inView(el, () => {
+            animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.7, delay: atraso, ease: [0.2, 0.7, 0.2, 1] });
+          }, { margin: '0px 0px -40px 0px', amount: 0.15 });
+        }
+      }
+    </script>
+  </body>
+</html>
