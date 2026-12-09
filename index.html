@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apertô · seu celular vira um painel de atalhos do PC</title>
+  <meta name="description" content="Apertô transforma o seu celular num painel de botões para o PC com Windows: atalhos, mídia, programas, soundboard, Discord, mixer de volume e mais. Grátis.">
+  <meta property="og:title" content="Apertô · seu celular vira um painel de atalhos do PC">
+  <meta property="og:description" content="Atalhos, mídia, soundboard, Discord e mixer de volume num toque. Pelo cabo ou pelo Wi‑Fi. Grátis para Windows.">
+  <meta property="og:image" content="img/painel-botoes.png">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Endereço do download: troque aqui (vale para todos os botões "Baixar") -->
+  <script>window.LINK_DOWNLOAD = 'https://github.com/VitorGHDO/aperto-site/releases/latest/download/Aperto-windows.zip';</script>
+
+  <header class="topo">
+    <div class="topo-dentro">
+    <a class="marca" href="#" aria-label="Apertô, início">
+      <img src="img/logo.svg" alt="" width="32" height="32">
+      <span>Apertô</span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#funcoes">Funções</a>
+      <a href="#personalize">Personalize</a>
+      <a href="#como">Como funciona</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="tecla tecla-pequena" data-baixar href="#download">Baixar</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Topo -->
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="selo">Grátis · Windows 10 e 11 · Android e iPhone</p>
+        <h1>Seu celular vira um painel de atalhos do PC.</h1>
+        <p class="lead">Monte botões no PC e aperte no celular: atalhos, música, programas, sites, sons e o mudo do Discord. Pelo cabo USB ou pelo Wi‑Fi, sem conta e sem nuvem.</p>
+        <div class="acoes">
+          <a class="tecla" data-baixar href="#download">
+            <i data-icone="baixar"></i> Baixar para Windows
+          </a>
+          <a class="link-seta" href="#como">Ver como funciona</a>
+        </div>
+        <p class="nota">Versão 0.3.0 · 144 MB · não precisa instalar app no celular</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="janela-pc">
+          <div class="barra-janela"><span></span><span></span><span></span></div>
+          <img src="img/editor.png" alt="" width="1440" height="860">
+        </div>
+        <div class="celular">
+          <img src="img/painel-botoes.png" alt="" width="1784" height="828">
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa -->
+    <ul class="faixa" aria-label="Destaques">
+      <li><i data-icone="cabo"></i> Pelo cabo USB</li>
+      <li><i data-icone="wifi"></i> Ou pelo Wi‑Fi de casa</li>
+      <li><i data-icone="globo"></i> Abre no navegador do celular</li>
+      <li><i data-icone="cadeado"></i> Tudo fica no seu PC</li>
+    </ul>
+
+    <!-- Funções -->
+    <section id="funcoes" class="secao">
+      <div class="titulo-secao">
+        <p class="kicker">Funções</p>
+        <h2>Um painel para cada coisa que você faz no PC.</h2>
+        <p>Cada página do celular é uma ferramenta. Deslize para trocar.</p>
+      </div>
+      <div class="grade-funcoes">
+        <article class="funcao" style="--c: #22c55e">
+          <i data-icone="area-de-trabalho"></i>
+          <h3>Botões do seu jeito</h3>
+          <p>Atalho de teclado, tecla de mídia, abrir programa, site ou comando. Cor, ícone e nome que você quiser.</p>
+        </article>
+        <article class="funcao" style="--c: #a78bfa">
+          <i data-icone="volume"></i>
+          <h3>Soundboard</h3>
+          <p>Botões que tocam sons no PC, no fone ou direto no microfone da chamada.</p>
+        </article>
+        <article class="funcao" style="--c: #60a5fa">
+          <i data-icone="microfone"></i>
+          <h3>Discord</h3>
+          <p>Mudo e surdo de verdade, com o botão mostrando o estado na hora.</p>
+        </article>
+        <article class="funcao" style="--c: #22d3ee">
+          <i data-icone="mixer"></i>
+          <h3>Mixer de volume</h3>
+          <p>Um controle para cada programa com som, com o ícone dele e botão de mudo.</p>
+        </article>
+        <article class="funcao" style="--c: #fb923c">
+          <i data-icone="mouse"></i>
+          <h3>Trackpad e teclado</h3>
+          <p>O celular vira mouse e teclado do PC. Bom para controlar o filme do sofá.</p>
+        </article>
+        <article class="funcao" style="--c: #f87171">
+          <i data-icone="tela-pc"></i>
+          <h3>Tela do PC</h3>
+          <p>Veja a tela do PC no celular e toque para clicar onde quiser.</p>
+        </article>
+        <article class="funcao" style="--c: #fbbf24">
+          <i data-icone="alto-falante"></i>
+          <h3>Caixa de som</h3>
+          <p>O som do PC toca no celular. Dá até para deixar o PC no mudo.</p>
+        </article>
+        <article class="funcao" style="--c: #f472b6">
+          <i data-icone="copiar"></i>
+          <h3>Copiar e colar</h3>
+          <p>Mande textos do celular para o PC e pegue no celular o que você copiou no PC.</p>
+        </article>
+      </div>
+      <div class="mais-funcoes">
+        <span class="mais-titulo">E também</span>
+        <ul>
+          <li style="--c: #22c55e"><i data-icone="musica"></i>Tocando agora</li>
+          <li style="--c: #60a5fa"><i data-icone="relogio"></i>Relógio</li>
+          <li style="--c: #fbbf24"><i data-icone="sol"></i>Clima</li>
+          <li style="--c: #f472b6"><i data-icone="tarefas"></i>Checklist do dia</li>
+          <li style="--c: #fb923c"><i data-icone="cronometro"></i>Flowmodoro</li>
+          <li style="--c: #a78bfa"><i data-icone="pasta"></i>Pastas de botões</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Vitrines -->
+    <section class="vitrine">
+      <div class="vitrine-texto">
+        <p class="kicker">Editor no PC</p>
+        <h2>Monte tudo arrastando, sem escrever código.</h2>
+        <p>O editor abre no PC e mostra o celular ao lado. Escolha a ação, o ícone e a cor, arraste para trocar de lugar, e o celular muda na hora.</p>
+        <ul class="lista-check">
+          <li>Procurar o programa e o botão já ganha nome e ícone</li>
+          <li>Temas, fontes e estilos de botão</li>
+          <li>Páginas em pastas, várias grades, cópia da configuração</li>
+        </ul>
+      </div>
+      <div class="vitrine-imagem janela-pc">
+        <div class="barra-janela"><span></span><span></span><span></span></div>
+        <!-- vídeo curto do editor: cria um botão, dá nome, ícone e cor, e arrasta para outro lugar -->
+        <video class="video-editor" src="img/editor.mp4" poster="img/editor.png" width="1440" height="860" muted loop playsinline preload="none" aria-label="Vídeo: criando um botão Gravar no editor e arrastando para cima"></video>
+      </div>
+    </section>
+
+    <!-- Personalize: demonstração do editor que se mexe sozinha (e dá para clicar) -->
+    <section id="personalize" class="secao personalize">
+      <div class="titulo-secao">
+        <p class="kicker">Personalize</p>
+        <h2>Do seu jeito, do tema ao formato do botão.</h2>
+        <p>Troque as cores, o estilo e a forma dos botões e veja o celular mudar na hora. Experimente aqui embaixo.</p>
+      </div>
+
+      <div class="demo" data-tema="grafite" data-estilo="cheio" data-forma="arredondado">
+        <div class="demo-painel" aria-label="Opções de aparência (demonstração)">
+          <div class="demo-grupo">
+            <p class="demo-titulo">Tema</p>
+            <div class="demo-opcoes" data-grupo="tema">
+              <button type="button" data-valor="grafite" class="ativo"><span class="bolinhas" style="--a:#0f1115;--b:#4f8cff"></span>Grafite</button>
+              <button type="button" data-valor="cabo"><span class="bolinhas" style="--a:#0b1622;--b:#19c39c"></span>Cabo</button>
+              <button type="button" data-valor="ameixa"><span class="bolinhas" style="--a:#120d1f;--b:#c6f432"></span>Ameixa</button>
+              <button type="button" data-valor="lavanda"><span class="bolinhas" style="--a:#d9c9f5;--b:#ff6b35"></span>Lavanda</button>
+              <button type="button" data-valor="anos70"><span class="bolinhas" style="--a:#fff1d6;--b:#f28c28"></span>Anos 70</button>
+            </div>
+          </div>
+          <div class="demo-grupo">
+            <p class="demo-titulo">Estilo dos botões</p>
+            <div class="demo-opcoes" data-grupo="estilo">
+              <button type="button" data-valor="chip">Chip</button>
+              <button type="button" data-valor="cheio" class="ativo">Cheio</button>
+              <button type="button" data-valor="contorno">Contorno</button>
+              <button type="button" data-valor="vidro">Vidro</button>
+              <button type="button" data-valor="brilho">Brilho</button>
+              <button type="button" data-valor="minimo">Mínimo</button>
+            </div>
+          </div>
+          <div class="demo-grupo">
+            <p class="demo-titulo">Forma</p>
+            <div class="demo-opcoes" data-grupo="forma">
+              <button type="button" data-valor="arredondado" class="ativo">Arredondado</button>
+              <button type="button" data-valor="quadrado">Quadrado</button>
+              <button type="button" data-valor="circulo">Círculo</button>
+            </div>
+          </div>
+          <p class="demo-dica">Na demonstração as opções trocam sozinhas. Clique em qualquer uma para assumir.</p>
+        </div>
+
+        <div class="demo-celular" aria-hidden="true">
+          <div class="demo-tela">
+            <div class="demo-grade"></div>
+          </div>
+        </div>
+
+        <svg class="demo-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L9.5 19z"/></svg>
+      </div>
+    </section>
+
+    <section class="vitrine invertida carrossel" aria-roledescription="carrossel" aria-label="Páginas especiais">
+      <div class="vitrine-texto">
+        <p class="kicker">Páginas especiais</p>
+        <h2>Não é só botão.</h2>
+        <div class="slide-textos">
+          <p class="slide-texto ativo">O <b>mixer</b> mostra cada programa que está tocando som, com o ícone dele. A barra segue o dedo mesmo quando ele sai de cima dela.</p>
+          <p class="slide-texto">O <b>relógio</b> deixa a hora bem grande, para o celular ficar de pé na mesa enquanto você trabalha ou joga.</p>
+          <p class="slide-texto">O <b>trackpad</b> transforma a tela em mouse: um dedo move, dois rolam, e o botão Teclado digita no PC.</p>
+          <p class="slide-texto">O <b>flowmodoro</b> conta o seu foco sem limite e calcula o descanso na medida, com aviso no PC e no celular.</p>
+        </div>
+        <div class="miniaturas" role="tablist" aria-label="Escolha a página">
+          <button type="button" class="miniatura ativa" role="tab" aria-selected="true">Mixer</button>
+          <button type="button" class="miniatura" role="tab" aria-selected="false">Relógio</button>
+          <button type="button" class="miniatura" role="tab" aria-selected="false">Trackpad</button>
+          <button type="button" class="miniatura" role="tab" aria-selected="false">Flowmodoro</button>
+        </div>
+      </div>
+      <div class="vitrine-imagem celular slides">
+        <div class="trilho">
+          <img src="img/painel-mixer.png" alt="Mixer de volume no celular" width="1784" height="824" loading="lazy">
+          <img src="img/painel-relogio.png" alt="Relógio no celular" width="1784" height="824" loading="lazy">
+          <img src="img/painel-trackpad.png" alt="Trackpad no celular" width="1784" height="824" loading="lazy">
+          <img src="img/painel-flow.png" alt="Flowmodoro no celular" width="1784" height="824" loading="lazy">
+        </div>
+        <button type="button" class="seta seta-voltar" aria-label="Página anterior"></button>
+        <button type="button" class="seta seta-avancar" aria-label="Próxima página"></button>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como" class="secao">
+      <div class="titulo-secao">
+        <p class="kicker">Como funciona</p>
+        <h2>Três passos, uns dois minutos.</h2>
+      </div>
+      <ol class="passos">
+        <li>
+          <span class="numero">1</span>
+          <h3>Baixe e abra no PC</h3>
+          <p>Descompacte o zip e abra o <b>Aperto.exe</b>. Ele fica no canto do relógio do Windows e abre o editor.</p>
+        </li>
+        <li>
+          <span class="numero">2</span>
+          <h3>Conecte o celular</h3>
+          <p><b>Cabo:</b> ligue a depuração USB no Android e o painel abre sozinho. <b>Wi‑Fi:</b> leia o QR code e digite o código de 6 números.</p>
+        </li>
+        <li>
+          <span class="numero">3</span>
+          <h3>Aperte</h3>
+          <p>O painel abre no navegador do celular, em tela cheia. No iPhone, adicione à Tela de Início para virar um app.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Segurança -->
+    <section id="seguranca" class="seguranca">
+      <i data-icone="escudo" class="icone-grande"></i>
+      <div>
+        <p class="kicker">Segurança</p>
+        <h2>Seu PC só obedece a você.</h2>
+        <ul class="lista-check">
+          <li>Pelo cabo, o Apertô só aceita conexões do próprio PC.</li>
+          <li>O Wi‑Fi vem desligado. Ligado, só aceita celulares que você pareou, e só na rede de casa.</li>
+          <li>Botões de comando pedem confirmação no celular antes de rodar.</li>
+          <li>Sem conta, sem nuvem: a configuração fica num arquivo no seu PC.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="download">
+      <div class="download-texto">
+        <h2>Baixe o Apertô.</h2>
+        <p>Grátis para Windows 10 e 11 (64 bits). Funciona com qualquer celular que tenha navegador.</p>
+        <a class="tecla tecla-clara" data-baixar href="#download">
+          <i data-icone="baixar"></i> Baixar para Windows
+        </a>
+        <p class="nota">Aperto-windows.zip · versão 0.3.0 · 144 MB</p>
+      </div>
+      <div class="download-ajuda">
+        <h3>Na primeira vez</h3>
+        <ol>
+          <li>Descompacte o zip numa pasta (ex.: Documentos).</li>
+          <li>Abra o <b>Aperto.exe</b>.</li>
+          <li>Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O aviso aparece porque o Apertô ainda não tem assinatura digital paga.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Perguntas -->
+    <section id="perguntas" class="secao secao-estreita">
+      <div class="titulo-secao">
+        <p class="kicker">Perguntas</p>
+        <h2>Antes de baixar.</h2>
+      </div>
+      <div class="perguntas">
+        <details>
+          <summary>Preciso instalar algum app no celular?</summary>
+          <p>Não. O painel abre no navegador do celular. No iPhone, dá para adicionar à Tela de Início e usar em tela cheia, como um app.</p>
+        </details>
+        <details>
+          <summary>Funciona no iPhone?</summary>
+          <p>Sim, pelo Wi‑Fi. O cabo USB é só para Android, porque usa a depuração USB.</p>
+        </details>
+        <details>
+          <summary>Precisa de internet?</summary>
+          <p>Não. O celular fala direto com o PC, pelo cabo ou pela rede de casa. Só a página de clima busca a previsão na internet.</p>
+        </details>
+        <details>
+          <summary>É de graça mesmo?</summary>
+          <p>Sim. Sem conta, sem anúncio e sem coletar nada.</p>
+        </details>
+        <details>
+          <summary>Como coloco os sons do soundboard no Discord?</summary>
+          <p>Instale um cabo virtual de áudio (o VB-CABLE é grátis), escolha ele em “Onde tocar” no botão e ligue o “Microfone junto”. No Discord, use o microfone do cabo.</p>
+        </details>
+        <details>
+          <summary>Funciona no Mac ou no Linux?</summary>
+          <p>Por enquanto, só no Windows.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="marca" href="#">
+      <img src="img/logo.svg" alt="" width="24" height="24">
+      <span>Apertô</span>
+    </a>
+    <p>Feito no Brasil.</p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
