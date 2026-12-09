@@ -108,7 +108,7 @@ export default function Personalize() {
               ativo ? 'border-[#4f8cff] bg-[#1f2b44] text-white' : 'border-[#2b3039] bg-[#1c2027] text-[#c9cfd8] hover:border-[#4a515d] hover:text-white'
             } ${clicado === `${grupo}-${valor}` ? 'scale-95' : ''}`}>
             {typeof item !== 'string' && (
-              <span className="size-[18px] rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.15)]"
+              <span className="size-5 rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.15)]"
                 style={{ background: `linear-gradient(135deg, ${item.cores[0]} 50%, ${item.cores[3]} 50%)` }} />
             )}
             {nome}
@@ -124,14 +124,14 @@ export default function Personalize() {
       data-estilo={escolha.estilo} data-forma={escolha.forma}
       style={{ ['--fundo' as string]: fundo, ['--tecla' as string]: tecla, ['--texto' as string]: texto, ['--destaque' as string]: destaque }}>
 
-      <div className="grid gap-[22px] rounded-[18px] bg-[#15181e] p-[26px] text-[#e6eaf0] shadow-[0_24px_50px_-24px_rgb(23_21_15/0.5)]" aria-label="Opções de aparência (demonstração)">
+      <div className="grid gap-6 rounded-[18px] bg-[#15181e] p-6 text-[#e6eaf0] shadow-[0_24px_50px_-24px_rgb(23_21_15/0.5)]" aria-label="Opções de aparência (demonstração)">
         <div><p className="mb-2.5 text-[13px] font-semibold text-[#98a0ad]">Tema</p>{opcoes('tema', TEMAS)}</div>
         <div><p className="mb-2.5 text-[13px] font-semibold text-[#98a0ad]">Estilo dos botões</p>{opcoes('estilo', ESTILOS)}</div>
         <div><p className="mb-2.5 text-[13px] font-semibold text-[#98a0ad]">Forma</p>{opcoes('forma', FORMAS)}</div>
         <p className="text-[13px] text-[#7d8592]">Na demonstração as opções trocam sozinhas. Clique em qualquer uma para assumir.</p>
       </div>
 
-      <div className="max-lg:order-first rounded-[22px] bg-[#0b0c0f] p-[7px] shadow-[0_30px_60px_-20px_rgb(23_21_15/0.55)] sm:rounded-[30px] sm:p-2.5" aria-hidden="true">
+      <div className="max-lg:order-first rounded-[22px] bg-[#0b0c0f] p-2 shadow-[0_30px_60px_-20px_rgb(23_21_15/0.55)] sm:rounded-[30px] sm:p-2.5" aria-hidden="true">
         <div className="demo-tela">
           <div className="grid h-full grid-cols-5 grid-rows-2 gap-[4%] sm:gap-[3%]">
             {TECLAS.map(([nome, cor, caminho], i) => (
@@ -146,7 +146,7 @@ export default function Personalize() {
 
       {/* cursor de mentirinha */}
       <motion.svg viewBox="0 0 24 24" aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-10 size-[26px] fill-white stroke-tinta stroke-[1.5] drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)] max-lg:hidden"
+        className="pointer-events-none absolute top-0 left-0 z-10 size-6 fill-white stroke-tinta stroke-[1.5] drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)] max-lg:hidden"
         style={{ strokeLinejoin: 'round' }}
         initial={false}
         animate={cursor ? { x: cursor.x, y: cursor.y, opacity: 1, scale: cursor.clique ? 0.85 : 1 } : { opacity: 0 }}

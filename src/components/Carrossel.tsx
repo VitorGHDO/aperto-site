@@ -34,7 +34,7 @@ export default function Carrossel({ slides }: { slides: Slide[] }) {
       <div className="lg:order-2" data-revelar>
         <p className="kicker">Páginas especiais</p>
         <h2>Não é só botão</h2>
-        <div className="mt-[18px] grid min-h-[5.5em]">
+        <div className="mt-4 grid min-h-[5.5em]">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.p key={atual} className="col-start-1 row-start-1 text-lg text-tinta-2"
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }}>
@@ -42,10 +42,10 @@ export default function Carrossel({ slides }: { slides: Slide[] }) {
             </motion.p>
           </AnimatePresence>
         </div>
-        <div className="mt-[26px] flex flex-wrap gap-2" role="tablist" aria-label="Escolha a página">
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Escolha a página">
           {slides.map((s, i) => (
             <button key={s.nome} type="button" role="tab" aria-selected={i === atual} onClick={() => ir(i)}
-              className={`relative isolate cursor-pointer overflow-hidden rounded-full border px-4 py-[9px] text-[15px] leading-none font-semibold transition-colors ${
+              className={`relative isolate cursor-pointer overflow-hidden rounded-full border px-4 py-2 text-[15px] leading-none font-semibold transition-colors ${
                 i === atual ? 'border-tinta bg-tinta text-papel' : 'border-linha bg-cartao text-tinta hover:border-tinta-2'}`}>
               {i === atual && !semMovimento && (
                 // barra de tempo: quando enche, passa para a próxima

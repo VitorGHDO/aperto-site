@@ -21,7 +21,7 @@
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; }
   body { @apply bg-papel text-tinta font-corpo antialiased; overflow-x: clip; font-size: 17px; line-height: 1.6; }
-  h1, h2, h3 { @apply font-titulo; letter-spacing: -0.02em; }
+  h1, h2, h3 { @apply font-titulo; letter-spacing: -0.02em; text-wrap: balance; }
   h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 600; }
   h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -30,7 +30,7 @@
 @layer components {
   /* Tecla: botão principal que afunda ao apertar */
   .tecla {
-    @apply inline-flex items-center gap-2.5 rounded-[14px] bg-tinta px-6 py-[15px] text-[17px] leading-none font-semibold text-papel no-underline;
+    @apply inline-flex items-center gap-2.5 rounded-[14px] bg-tinta px-6 py-4 text-[17px] leading-none font-semibold text-papel no-underline;
     box-shadow: 0 5px 0 #000, 0 10px 24px rgb(23 21 15 / 0.18);
     transition: transform 0.08s, box-shadow 0.08s;
   }
@@ -86,6 +86,16 @@
 
 /* Abre/fecha das perguntas com altura animada */
 :root { interpolate-size: allow-keywords; }
+
+/* Pontinhos no fundo do topo, sumindo nas bordas */
+.hero-pontos::before {
+  content: "";
+  position: absolute;
+  inset: -40px -10vw 0;
+  z-index: -1;
+  background: radial-gradient(circle, rgb(23 21 15 / 0.22) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 60% 70% at 70% 45%, #000 20%, transparent 75%);
+}
 
 /* O celular do topo fica levemente inclinado, parado */
 .inclinado { transform: rotate(-3deg); }

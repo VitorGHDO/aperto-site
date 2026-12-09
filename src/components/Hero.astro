@@ -6,7 +6,7 @@ import { LINK_DOWNLOAD, VERSAO, TAMANHO } from '../config';
 import editor from '../assets/img/editor.png';
 import painel from '../assets/img/painel-botoes.png';
 ---
-<section class="relative isolate mx-auto grid max-w-pagina items-center gap-12 px-6 pt-8 pb-18 sm:pt-14 lg:grid-cols-[1.05fr_1fr]">
+<section class="hero-pontos relative isolate mx-auto grid max-w-pagina items-center gap-12 px-6 pt-8 pb-18 sm:pt-14 lg:grid-cols-[1.05fr_1fr]">
   <div>
     <p class="mb-6 text-[15px] font-semibold text-tinta-2">
       Grátis · Windows 10 e 11 · Android e iPhone
@@ -23,7 +23,7 @@ import painel from '../assets/img/painel-botoes.png';
     <p class="mt-4 text-sm text-tinta-2">Versão {VERSAO} · {TAMANHO} · não precisa instalar app no celular</p>
   </div>
 
-  <div class="relative pb-[70px] pl-4 sm:pl-10" aria-hidden="true">
+  <div class="relative pb-18 pl-4 sm:pl-10" aria-hidden="true">
     <div class="janela-pc">
       <div class="barra-janela"><span></span><span></span><span></span></div>
       <Image src={editor} alt="" widths={[720, 1440]} sizes="(max-width: 1024px) 100vw, 560px" loading="eager" />
