@@ -33,7 +33,7 @@ export default function Carrossel({ slides }: { slides: Slide[] }) {
     >
       <div className="lg:order-2" data-revelar>
         <p className="kicker">Páginas especiais</p>
-        <h2>Não é só botão.</h2>
+        <h2>Não é só botão</h2>
         <div className="mt-[18px] grid min-h-[5.5em]">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.p key={atual} className="col-start-1 row-start-1 text-lg text-tinta-2"

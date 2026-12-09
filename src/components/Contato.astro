@@ -5,7 +5,7 @@ import { WEB3FORMS_CHAVE } from '../config';
 import TituloSecao from './TituloSecao.astro';
 const tipos = ['Sugestão', 'Reclamação', 'Problema', 'Outro'];
 ---
-<section id="contato" class="mx-auto max-w-[820px] px-6 pt-20 sm:pt-[110px]">
+<section id="contato" class="mx-auto max-w-[820px] px-6 pt-20 sm:pt-28">
   <TituloSecao kicker="Fale com a gente" titulo="Sugestão, reclamação ou ideia?"
     apoio="Conte o que você achou do Apertô ou o que faltou nele. Toda mensagem é lida." />
 
@@ -80,7 +80,7 @@ const tipos = ['Sugestão', 'Reclamação', 'Problema', 'Outro'];
       const resultado = await resposta.json().catch(() => ({}));
       if (!resposta.ok || !resultado.success) throw new Error(resultado.message || `HTTP ${resposta.status}`);
       form.reset();
-      status.textContent = 'Recebido, obrigado! 🙌';
+      status.textContent = 'Recebido, obrigado. Toda mensagem é lida';
       status.className = 'text-[15px] font-semibold text-green-700';
     } catch {
       status.textContent = 'Não deu para enviar agora. Tente de novo daqui a pouco.';

@@ -22,15 +22,15 @@
   html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; }
   body { @apply bg-papel text-tinta font-corpo antialiased; overflow-x: clip; font-size: 17px; line-height: 1.6; }
   h1, h2, h3 { @apply font-titulo; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 700; }
-  h3 { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 600; }
+  h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
   /* Tecla: botão principal que afunda ao apertar */
   .tecla {
-    @apply inline-flex items-center gap-2.5 rounded-[14px] bg-tinta px-6 py-[15px] text-[17px] leading-none font-bold text-papel no-underline;
+    @apply inline-flex items-center gap-2.5 rounded-[14px] bg-tinta px-6 py-[15px] text-[17px] leading-none font-semibold text-papel no-underline;
     box-shadow: 0 5px 0 #000, 0 10px 24px rgb(23 21 15 / 0.18);
     transition: transform 0.08s, box-shadow 0.08s;
   }
@@ -44,11 +44,11 @@
   .tecla-clara:hover { box-shadow: 0 4px 0 #b9b2a2; }
   .tecla-clara:active { box-shadow: 0 0 0 #b9b2a2; }
 
-  .kicker { @apply mb-3 text-[15px] font-bold text-azul; }
+  .kicker { @apply mb-3 text-[15px] font-semibold text-azul; }
 
   /* Lista com "check" em quadradinho escuro */
   .lista-check { @apply m-0 grid list-none gap-2.5 p-0; }
-  .lista-check li { @apply relative pl-[30px]; }
+  .lista-check li { @apply relative pl-8; }
   .lista-check li::before {
     content: "";
     position: absolute;
@@ -76,7 +76,7 @@
   }
 
   /* Perguntas */
-  .perguntas summary { @apply flex cursor-pointer list-none justify-between gap-4 py-[22px] text-lg font-bold; }
+  .perguntas summary { @apply flex cursor-pointer list-none justify-between gap-4 py-6 text-lg font-semibold; }
   .perguntas summary::-webkit-details-marker { display: none; }
   .perguntas summary::after { content: "+"; @apply text-[26px] leading-none font-normal text-tinta-2; transition: rotate 0.2s; }
   .perguntas details[open] summary::after { rotate: 45deg; }
@@ -87,22 +87,8 @@
 /* Abre/fecha das perguntas com altura animada */
 :root { interpolate-size: allow-keywords; }
 
-/* Pontinhos no fundo do topo, sumindo nas bordas */
-.hero-pontos::before {
-  content: "";
-  position: absolute;
-  inset: -40px -10vw 0;
-  z-index: -1;
-  background: radial-gradient(circle, rgb(23 21 15 / 0.22) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
-  mask-image: radial-gradient(ellipse 60% 70% at 70% 45%, #000 20%, transparent 75%);
-}
-
-/* O celular do topo flutua */
-@keyframes flutuar {
-  0%, 100% { transform: rotate(-3deg) translateY(0); }
-  50% { transform: rotate(-3deg) translateY(-10px); }
-}
-.flutuar { animation: flutuar 6s ease-in-out infinite; }
+/* O celular do topo fica levemente inclinado, parado */
+.inclinado { transform: rotate(-3deg); }
 .toque {
   position: absolute;
   width: 16%;
@@ -115,9 +101,8 @@
 @keyframes tocar { from { scale: 0.2; opacity: 1; } to { scale: 1.4; opacity: 0; } }
 
 /* Coisas que sobem ao entrar na tela (o script do Base.astro liga) */
-.js [data-revelar] { opacity: 0; transform: translateY(28px); }
+.js [data-revelar] { opacity: 0; transform: translateY(12px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .flutuar { animation: none; }
   .js [data-revelar] { opacity: 1; transform: none; }
 }

@@ -20,15 +20,15 @@ const extras = [
   ['#a78bfa', 'pasta', 'Pastas de botões'],
 ];
 ---
-<section id="funcoes" class="mx-auto max-w-pagina px-6 pt-20 sm:pt-[110px]">
-  <TituloSecao kicker="Funções" titulo="Um painel para cada coisa que você faz no PC." apoio="Cada página do celular é uma ferramenta. Deslize para trocar." />
+<section id="funcoes" class="mx-auto max-w-pagina px-6 pt-20 sm:pt-28">
+  <TituloSecao kicker="Funções" titulo="Um painel para cada coisa que você faz no PC" apoio="Cada página do celular é uma ferramenta. Deslize para trocar." />
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {funcoes.map(([cor, icone, titulo, texto]) => (
       <article
-        class="group rounded-[18px] border border-linha bg-cartao p-6 transition duration-250 hover:-translate-y-1 hover:border-(--c)/45 hover:shadow-[0_18px_34px_-22px_rgb(23_21_15/0.45)]"
+        class="group rounded-[18px] border border-linha bg-cartao p-6 transition-colors duration-200 hover:border-(--c)/45"
         style={`--c: ${cor}`} data-revelar
       >
-        <span class="icone-tecla mb-[18px] size-[46px] rounded-[13px] group-hover:translate-y-[3px] group-hover:shadow-none">
+        <span class="icone-tecla mb-4 size-12 rounded-xl group-hover:translate-y-[3px] group-hover:shadow-none">
           <Icone nome={icone} class="size-[22px]" />
         </span>
         <h3>{titulo}</h3>
@@ -37,10 +37,10 @@ const extras = [
     ))}
   </div>
   <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3" data-revelar>
-    <span class="font-titulo text-base leading-none font-bold">E também</span>
+    <span class="font-titulo text-base leading-none font-semibold">E também</span>
     <ul class="m-0 flex flex-[1_1_600px] list-none flex-wrap gap-2 p-0">
       {extras.map(([cor, icone, texto]) => (
-        <li class="inline-flex items-center gap-2 rounded-full border border-linha bg-cartao py-[7px] pr-3.5 pl-2 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-(--c)" style={`--c: ${cor}`}>
+        <li class="inline-flex items-center gap-2 rounded-full border border-linha bg-cartao py-2 pr-3.5 pl-2 text-sm font-semibold transition-colors hover:border-(--c)" style={`--c: ${cor}`}>
           <span class="grid size-6 place-items-center rounded-[7px] bg-(--c) text-white"><Icone nome={icone} class="size-3.5" /></span>{texto}
         </li>
       ))}

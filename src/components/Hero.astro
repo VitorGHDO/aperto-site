@@ -6,21 +6,21 @@ import { LINK_DOWNLOAD, VERSAO, TAMANHO } from '../config';
 import editor from '../assets/img/editor.png';
 import painel from '../assets/img/painel-botoes.png';
 ---
-<section class="hero-pontos relative isolate mx-auto grid max-w-pagina items-center gap-12 px-6 pt-8 pb-[72px] sm:pt-14 lg:grid-cols-[1.05fr_1fr]">
+<section class="relative isolate mx-auto grid max-w-pagina items-center gap-12 px-6 pt-8 pb-18 sm:pt-14 lg:grid-cols-[1.05fr_1fr]">
   <div>
-    <p class="mb-[22px] inline-block rounded-full border border-linha bg-cartao px-3 py-1.5 text-sm font-semibold text-tinta-2">
+    <p class="mb-6 text-[15px] font-semibold text-tinta-2">
       Grátis · Windows 10 e 11 · Android e iPhone
     </p>
-    <h1 class="text-[clamp(38px,4.3vw,60px)] leading-[1.04] font-bold">Seu celular vira um painel de atalhos do PC.</h1>
-    <p class="mt-[22px] max-w-[34em] text-[19px] text-tinta-2">
+    <h1 class="text-[clamp(38px,4.3vw,60px)] leading-[1.04] font-semibold">Seu celular vira um painel de atalhos do PC</h1>
+    <p class="mt-6 max-w-[34em] text-[19px] text-tinta-2">
       Monte botões no PC e aperte no celular: atalhos, música, programas, sites, sons e o mudo do Discord.
       Pelo cabo USB ou pelo Wi‑Fi, sem conta e sem nuvem.
     </p>
-    <div class="mt-[34px] flex flex-wrap items-center gap-6">
+    <div class="mt-8 flex flex-wrap items-center gap-6">
       <a class="tecla" href={LINK_DOWNLOAD}><Icone nome="baixar" class="size-5" /> Baixar para Windows</a>
-      <a class="border-b-2 border-linha pb-0.5 font-bold no-underline transition-colors hover:border-tinta" href="#como">Ver como funciona →</a>
+      <a class="border-b-2 border-linha pb-0.5 font-semibold no-underline transition-colors hover:border-tinta" href="#como">Ver como funciona →</a>
     </div>
-    <p class="mt-[18px] text-sm text-tinta-2">Versão {VERSAO} · {TAMANHO} · não precisa instalar app no celular</p>
+    <p class="mt-4 text-sm text-tinta-2">Versão {VERSAO} · {TAMANHO} · não precisa instalar app no celular</p>
   </div>
 
   <div class="relative pb-[70px] pl-4 sm:pl-10" aria-hidden="true">
@@ -28,7 +28,7 @@ import painel from '../assets/img/painel-botoes.png';
       <div class="barra-janela"><span></span><span></span><span></span></div>
       <Image src={editor} alt="" widths={[720, 1440]} sizes="(max-width: 1024px) 100vw, 560px" loading="eager" />
     </div>
-    <div id="celular-topo" class="celular flutuar absolute bottom-0 left-0 w-[74%]">
+    <div id="celular-topo" class="celular inclinado absolute bottom-0 left-0 w-[74%]">
       <Image src={painel} alt="" widths={[600, 1200]} sizes="(max-width: 1024px) 74vw, 420px" loading="eager" />
       <div class="toques pointer-events-none absolute inset-0"></div>
     </div>
