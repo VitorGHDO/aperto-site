@@ -97,8 +97,12 @@
   mask-image: radial-gradient(ellipse 60% 70% at 70% 45%, #000 20%, transparent 75%);
 }
 
-/* O celular do topo fica levemente inclinado, parado */
-.inclinado { transform: rotate(-3deg); }
+/* O celular do topo flutua */
+@keyframes flutuar {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-10px); }
+}
+.flutuar { animation: flutuar 6s ease-in-out infinite; }
 .toque {
   position: absolute;
   width: 16%;
@@ -111,8 +115,9 @@
 @keyframes tocar { from { scale: 0.2; opacity: 1; } to { scale: 1.4; opacity: 0; } }
 
 /* Coisas que sobem ao entrar na tela (o script do Base.astro liga) */
-.js [data-revelar] { opacity: 0; transform: translateY(12px); }
+.js [data-revelar] { opacity: 0; transform: translateY(28px); }
 
 @media (prefers-reduced-motion: reduce) {
+  .flutuar { animation: none; }
   .js [data-revelar] { opacity: 1; transform: none; }
 }

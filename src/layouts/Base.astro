@@ -36,7 +36,7 @@ const imagemSocial = new URL(capa.src, Astro.site).href;
           const irmaos = [...(el.parentElement?.children ?? [])].filter((c) => c.hasAttribute('data-revelar'));
           const atraso = Math.min(irmaos.indexOf(el), 6) * 0.07;
           inView(el, () => {
-            animate(el, { opacity: [0, 1], y: [12, 0] }, { duration: 0.5, delay: atraso, ease: [0.2, 0.7, 0.2, 1] });
+            animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.7, delay: atraso, ease: [0.2, 0.7, 0.2, 1] });
           }, { margin: '0px 0px -40px 0px', amount: 0.15 });
         }
       }
