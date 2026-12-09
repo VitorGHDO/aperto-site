@@ -1,0 +1,7 @@
+---
+// Ícone de traço (desenhado com a cor do texto em volta)
+import { ICONES } from '../icones';
+interface Props { nome: string; class?: string }
+const { nome, class: classe } = Astro.props;
+---
+<svg class={classe} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONES[nome]} /></svg>

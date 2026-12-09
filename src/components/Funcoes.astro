@@ -1,0 +1,49 @@
+---
+import Icone from './Icone.astro';
+import TituloSecao from './TituloSecao.astro';
+const funcoes = [
+  ['#22c55e', 'area-de-trabalho', 'Botões do seu jeito', 'Atalho de teclado, tecla de mídia, abrir programa, site ou comando. Cor, ícone e nome que você quiser.'],
+  ['#a78bfa', 'volume', 'Soundboard', 'Botões que tocam sons no PC, no fone ou direto no microfone da chamada.'],
+  ['#60a5fa', 'microfone', 'Discord', 'Mudo e surdo de verdade, com o botão mostrando o estado na hora.'],
+  ['#22d3ee', 'mixer', 'Mixer de volume', 'Um controle para cada programa com som, com o ícone dele e botão de mudo.'],
+  ['#fb923c', 'mouse', 'Trackpad e teclado', 'O celular vira mouse e teclado do PC. Bom para controlar o filme do sofá.'],
+  ['#f87171', 'tela-pc', 'Tela do PC', 'Veja a tela do PC no celular e toque para clicar onde quiser.'],
+  ['#fbbf24', 'alto-falante', 'Caixa de som', 'O som do PC toca no celular. Dá até para deixar o PC no mudo.'],
+  ['#f472b6', 'copiar', 'Copiar e colar', 'Mande textos do celular para o PC e pegue no celular o que você copiou no PC.'],
+];
+const extras = [
+  ['#22c55e', 'musica', 'Tocando agora'],
+  ['#60a5fa', 'relogio', 'Relógio'],
+  ['#fbbf24', 'sol', 'Clima'],
+  ['#f472b6', 'tarefas', 'Checklist do dia'],
+  ['#fb923c', 'cronometro', 'Flowmodoro'],
+  ['#a78bfa', 'pasta', 'Pastas de botões'],
+];
+---
+<section id="funcoes" class="mx-auto max-w-pagina px-6 pt-20 sm:pt-[110px]">
+  <TituloSecao kicker="Funções" titulo="Um painel para cada coisa que você faz no PC." apoio="Cada página do celular é uma ferramenta. Deslize para trocar." />
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {funcoes.map(([cor, icone, titulo, texto]) => (
+      <article
+        class="group rounded-[18px] border border-linha bg-cartao p-6 transition duration-250 hover:-translate-y-1 hover:border-(--c)/45 hover:shadow-[0_18px_34px_-22px_rgb(23_21_15/0.45)]"
+        style={`--c: ${cor}`} data-revelar
+      >
+        <span class="icone-tecla mb-[18px] size-[46px] rounded-[13px] group-hover:translate-y-[3px] group-hover:shadow-none">
+          <Icone nome={icone} class="size-[22px]" />
+        </span>
+        <h3>{titulo}</h3>
+        <p class="mt-2 text-[15px] text-tinta-2">{texto}</p>
+      </article>
+    ))}
+  </div>
+  <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3" data-revelar>
+    <span class="font-titulo text-base leading-none font-bold">E também</span>
+    <ul class="m-0 flex flex-[1_1_600px] list-none flex-wrap gap-2 p-0">
+      {extras.map(([cor, icone, texto]) => (
+        <li class="inline-flex items-center gap-2 rounded-full border border-linha bg-cartao py-[7px] pr-3.5 pl-2 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-(--c)" style={`--c: ${cor}`}>
+          <span class="grid size-6 place-items-center rounded-[7px] bg-(--c) text-white"><Icone nome={icone} class="size-3.5" /></span>{texto}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

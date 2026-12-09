@@ -1,0 +1,14 @@
+---
+import Icone from './Icone.astro';
+const itens = [
+  ['cabo', 'Pelo cabo USB'],
+  ['wifi', 'Ou pelo Wi‑Fi de casa'],
+  ['globo', 'Abre no navegador do celular'],
+  ['cadeado', 'Tudo fica no seu PC'],
+];
+---
+<ul class="mx-auto flex max-w-pagina list-none flex-wrap justify-center gap-x-10 gap-y-3.5 border-y border-linha px-6 py-[22px] font-semibold text-tinta-2" aria-label="Destaques">
+  {itens.map(([icone, texto]) => (
+    <li class="inline-flex items-center gap-2.5" data-revelar><Icone nome={icone} class="size-5 text-tinta" />{texto}</li>
+  ))}
+</ul>

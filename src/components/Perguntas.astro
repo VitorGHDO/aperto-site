@@ -1,0 +1,22 @@
+---
+import TituloSecao from './TituloSecao.astro';
+const perguntas = [
+  ['Preciso instalar algum app no celular?', 'Não. O painel abre no navegador do celular. No iPhone, dá para adicionar à Tela de Início e usar em tela cheia, como um app.'],
+  ['Funciona no iPhone?', 'Sim, pelo Wi‑Fi. O cabo USB é só para Android, porque usa a depuração USB.'],
+  ['Precisa de internet?', 'Não. O celular fala direto com o PC, pelo cabo ou pela rede de casa. Só a página de clima busca a previsão na internet.'],
+  ['É de graça mesmo?', 'Sim. Sem conta, sem anúncio e sem coletar nada.'],
+  ['Como coloco os sons do soundboard no Discord?', 'Instale um cabo virtual de áudio (o VB-CABLE é grátis), escolha ele em “Onde tocar” no botão e ligue o “Microfone junto”. No Discord, use o microfone do cabo.'],
+  ['Funciona no Mac ou no Linux?', 'Por enquanto, só no Windows.'],
+];
+---
+<section id="perguntas" class="mx-auto max-w-[820px] px-6 pt-20 sm:pt-[110px]">
+  <TituloSecao kicker="Perguntas" titulo="Antes de baixar." />
+  <div class="perguntas border-t border-linha">
+    {perguntas.map(([pergunta, resposta]) => (
+      <details class="border-b border-linha" name="perguntas" data-revelar>
+        <summary>{pergunta}</summary>
+        <p class="max-w-[40em] pb-[22px] text-tinta-2">{resposta}</p>
+      </details>
+    ))}
+  </div>
+</section>

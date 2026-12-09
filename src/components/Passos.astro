@@ -1,0 +1,39 @@
+---
+import TituloSecao from './TituloSecao.astro';
+---
+<section id="como" class="mx-auto max-w-pagina px-6 pt-20 sm:pt-[110px]">
+  <TituloSecao kicker="Como funciona" titulo="Três passos, uns dois minutos." />
+  <ol class="m-0 grid list-none gap-4 p-0 lg:grid-cols-3">
+    <li class="rounded-[18px] bg-papel-2 p-7" data-revelar>
+      <span class="numero">1</span>
+      <h3>Baixe e abra no PC</h3>
+      <p class="mt-2 text-base text-tinta-2">Descompacte o zip e abra o <b class="text-tinta">Aperto.exe</b>. Ele fica no canto do relógio do Windows e abre o editor.</p>
+    </li>
+    <li class="rounded-[18px] bg-papel-2 p-7" data-revelar>
+      <span class="numero">2</span>
+      <h3>Conecte o celular</h3>
+      <p class="mt-2 text-base text-tinta-2"><b class="text-tinta">Cabo:</b> ligue a depuração USB no Android e o painel abre sozinho. <b class="text-tinta">Wi‑Fi:</b> leia o QR code e digite o código de 6 números.</p>
+    </li>
+    <li class="rounded-[18px] bg-papel-2 p-7" data-revelar>
+      <span class="numero">3</span>
+      <h3>Aperte</h3>
+      <p class="mt-2 text-base text-tinta-2">O painel abre no navegador do celular, em tela cheia. No iPhone, adicione à Tela de Início para virar um app.</p>
+    </li>
+  </ol>
+</section>
+
+<style>
+  /* número em "tecla" escura */
+  .numero {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: var(--color-tinta);
+    color: var(--color-papel);
+    font: 800 20px/1 var(--font-titulo);
+    box-shadow: 0 4px 0 #000;
+  }
+</style>

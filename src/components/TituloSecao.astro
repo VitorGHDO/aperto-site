@@ -1,0 +1,10 @@
+---
+// Kicker azul + título + (opcional) uma linha de apoio
+interface Props { kicker: string; titulo: string; apoio?: string }
+const { kicker, titulo, apoio } = Astro.props;
+---
+<div class="mb-12 max-w-[680px]" data-revelar>
+  <p class="kicker">{kicker}</p>
+  <h2>{titulo}</h2>
+  {apoio && <p class="mt-3.5 text-lg text-tinta-2">{apoio}</p>}
+</div>

@@ -1,0 +1,67 @@
+/* Teclas do celular de mentirinha da seção Personalize.
+   As cores vêm do tema (--fundo, --tecla, --texto) e de cada botão (--cor). */
+.demo-tela {
+  aspect-ratio: 892 / 412;
+  padding: 4%;
+  border-radius: 16px;
+  background: var(--fundo);
+  transition: background 0.5s;
+}
+.d-tecla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--tecla), var(--texto) 8%);
+  border-radius: 10px;
+  background: var(--tecla);
+  color: var(--texto);
+  transition: background 0.45s, border-color 0.45s, border-radius 0.45s, box-shadow 0.45s, scale 0.1s;
+}
+.d-chip {
+  display: grid;
+  place-items: center;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  color: var(--cor);
+  background: color-mix(in srgb, var(--cor) 15%, transparent);
+  transition: background 0.45s, color 0.45s, filter 0.45s;
+}
+.d-chip svg { width: 58%; height: 58%; }
+.d-rotulo { display: none; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(9px, 1vw, 12px); font-weight: 600; transition: color 0.45s; }
+
+/* Telas maiores: cabe o nome embaixo do ícone */
+@media (min-width: 560px) {
+  .demo-tela { padding: 3.2%; border-radius: 20px; }
+  .d-tecla { border-radius: 14px; }
+  .d-chip { width: 38%; }
+  .d-rotulo { display: block; }
+}
+@media (max-width: 559px) {
+  .demo[data-estilo="chip"] .d-chip, .demo[data-estilo="vidro"] .d-chip { width: 70%; }
+}
+
+.demo[data-estilo="cheio"] .d-tecla { background: var(--cor); border-color: transparent; }
+.demo[data-estilo="cheio"] .d-chip { background: transparent; color: #fff; }
+.demo[data-estilo="cheio"] .d-rotulo { color: #fff; }
+.demo[data-estilo="contorno"] .d-tecla { background: transparent; border: 2px solid var(--cor); }
+.demo[data-estilo="contorno"] .d-chip { background: transparent; }
+.demo[data-estilo="vidro"] .d-tecla {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--cor) 38%, var(--tecla)), color-mix(in srgb, var(--cor) 8%, var(--tecla)));
+  border-color: color-mix(in srgb, var(--cor) 35%, transparent);
+}
+.demo[data-estilo="vidro"] .d-chip { background: color-mix(in srgb, var(--texto) 10%, transparent); color: color-mix(in srgb, var(--cor) 55%, var(--texto)); }
+.demo[data-estilo="brilho"] .d-tecla {
+  border-color: color-mix(in srgb, var(--cor) 70%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--cor) 40%, transparent), inset 0 0 12px color-mix(in srgb, var(--cor) 18%, transparent);
+}
+.demo[data-estilo="brilho"] .d-chip { background: transparent; filter: drop-shadow(0 0 5px var(--cor)); }
+.demo[data-estilo="minimo"] .d-tecla { background: transparent; border-color: transparent; }
+.demo[data-estilo="minimo"] .d-chip { background: transparent; }
+
+.demo[data-forma="quadrado"] .d-tecla { border-radius: 4px; }
+.demo[data-forma="circulo"] .d-tecla { border-radius: 50%; height: 100%; aspect-ratio: 1; justify-self: center; }
+.demo[data-forma="circulo"] .d-rotulo { max-width: 72%; }

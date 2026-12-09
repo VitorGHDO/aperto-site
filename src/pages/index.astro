@@ -1,0 +1,40 @@
+---
+// Página única do Apertô. Cada seção é um componente em src/components.
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Hero from '../components/Hero.astro';
+import Faixa from '../components/Faixa.astro';
+import Funcoes from '../components/Funcoes.astro';
+import VitrineEditor from '../components/VitrineEditor.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import Personalize from '../components/Personalize';
+import PaginasEspeciais from '../components/PaginasEspeciais.astro';
+import Passos from '../components/Passos.astro';
+import Seguranca from '../components/Seguranca.astro';
+import Download from '../components/Download.astro';
+import Perguntas from '../components/Perguntas.astro';
+import Rodape from '../components/Rodape.astro';
+---
+<Base
+  titulo="Apertô · seu celular vira um painel de atalhos do PC"
+  descricao="Apertô transforma o seu celular num painel de botões para o PC com Windows: atalhos, mídia, programas, soundboard, Discord, mixer de volume e mais. Grátis."
+>
+  <Topo />
+  <main>
+    <Hero />
+    <Faixa />
+    <Funcoes />
+    <VitrineEditor />
+    <section id="personalize" class="mx-auto max-w-pagina px-6 pt-20 sm:pt-[110px]">
+      <TituloSecao kicker="Personalize" titulo="Do seu jeito, do tema ao formato do botão."
+        apoio="Troque as cores, o estilo e a forma dos botões e veja o celular mudar na hora. Experimente aqui embaixo." />
+      <Personalize client:visible />
+    </section>
+    <PaginasEspeciais />
+    <Passos />
+    <Seguranca />
+    <Download />
+    <Perguntas />
+  </main>
+  <Rodape />
+</Base>

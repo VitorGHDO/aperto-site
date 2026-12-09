@@ -1,0 +1,22 @@
+---
+// Prepara as fotos (otimizadas pelo Astro) e entrega ao carrossel em React
+import { getImage } from 'astro:assets';
+import Carrossel, { type Slide } from './Carrossel';
+import mixer from '../assets/img/painel-mixer.png';
+import relogio from '../assets/img/painel-relogio.png';
+import trackpad from '../assets/img/painel-trackpad.png';
+import flow from '../assets/img/painel-flow.png';
+
+const dados = [
+  [mixer, 'Mixer', 'mixer', 'O mixer mostra cada programa que está tocando som, com o ícone dele. A barra segue o dedo mesmo quando ele sai de cima dela.', 'Mixer de volume no celular'],
+  [relogio, 'Relógio', 'relógio', 'O relógio deixa a hora bem grande, para o celular ficar de pé na mesa enquanto você trabalha ou joga.', 'Relógio no celular'],
+  [trackpad, 'Trackpad', 'trackpad', 'O trackpad transforma a tela em mouse: um dedo move, dois rolam, e o botão Teclado digita no PC.', 'Trackpad no celular'],
+  [flow, 'Flowmodoro', 'flowmodoro', 'O flowmodoro conta o seu foco sem limite e calcula o descanso na medida, com aviso no PC e no celular.', 'Flowmodoro no celular'],
+] as const;
+
+const slides: Slide[] = await Promise.all(dados.map(async ([img, nome, destaque, texto, alt]) => ({
+  nome, destaque, texto, alt,
+  imagem: (await getImage({ src: img, width: 1200, format: 'webp' })).src,
+})));
+---
+<Carrossel client:visible slides={slides} />

@@ -1,0 +1,33 @@
+---
+// Cabeçalho fixo: ocupa a largura toda; o conteúdo fica alinhado com a página.
+import { caminho } from '../config';
+const links = [
+  ['#funcoes', 'Funções'],
+  ['#personalize', 'Personalize'],
+  ['#como', 'Como funciona'],
+  ['#seguranca', 'Segurança'],
+  ['#perguntas', 'Perguntas'],
+];
+---
+<header id="topo" class="sticky top-0 z-10 border-b border-linha/70 bg-papel/85 backdrop-blur-md transition-shadow duration-200">
+  <div class="mx-auto flex max-w-pagina items-center gap-8 px-6 py-4">
+    <a class="inline-flex items-center gap-2.5 no-underline" href="#" aria-label="Apertô, início">
+      <img class="rounded-lg" src={caminho('logo.svg')} alt="" width="32" height="32" />
+      <span class="font-titulo text-[22px] leading-none font-extrabold tracking-tight">Apertô</span>
+    </a>
+    <nav class="ml-auto hidden gap-7 lg:flex" aria-label="Seções">
+      {links.map(([href, texto]) => (
+        <a class="text-[15px] font-semibold text-tinta-2 no-underline transition-colors hover:text-tinta" href={href}>{texto}</a>
+      ))}
+    </nav>
+    <a class="tecla tecla-pequena ml-auto lg:ml-0" href="#download">Baixar</a>
+  </div>
+</header>
+
+<script>
+  // Sombra no cabeçalho quando a página rola
+  const topo = document.getElementById('topo')!;
+  const marcar = () => topo.classList.toggle('shadow-[0_8px_24px_-16px_rgb(23_21_15/0.35)]', scrollY > 8);
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+</script>
