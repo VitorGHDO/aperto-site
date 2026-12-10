@@ -1,5 +1,5 @@
 // Dados que mudam a cada versão: troque aqui e vale para o site todo.
-export const VERSAO = '0.4.0';
+export const VERSAO = '0.5.0';
 export const TAMANHO = '144 MB';
 export const LINK_DOWNLOAD = 'https://github.com/VitorGHDO/aperto-site/releases/latest/download/Aperto-windows.zip';
 
