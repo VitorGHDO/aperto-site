@@ -1,5 +1,5 @@
 // Dados que mudam a cada versão: troque aqui e vale para o site todo.
-export const VERSAO = '0.5.0';
+export const VERSAO = '0.5.1';
 export const TAMANHO = '106 MB'; // do instalador (Aperto-Setup.exe)
 // Botão principal: o instalador (aparece em "Aplicativos instalados", com desinstalador)
 export const LINK_DOWNLOAD = 'https://github.com/VitorGHDO/aperto-site/releases/latest/download/Aperto-Setup.exe';
