@@ -1,19 +1,19 @@
 ---
 import Icone from './Icone.astro';
-import { LINK_DOWNLOAD, VERSAO, TAMANHO } from '../config';
+import { LINK_DOWNLOAD, LINK_PORTATIL, VERSAO, TAMANHO } from '../config';
 ---
 <section id="download" class="mx-4 mt-20 grid gap-12 rounded-[28px] bg-tinta px-7 py-9 text-papel sm:mt-28 lg:mx-auto lg:max-w-[calc(var(--container-pagina)-48px)] lg:grid-cols-[1.1fr_1fr] lg:p-14" data-revelar>
   <div>
     <h2 class="text-[clamp(34px,4vw,52px)]">Baixe o Apertô</h2>
     <p class="mt-4 mb-8 max-w-[26em] text-lg text-[#c9c3b6]">Grátis para Windows 10 e 11 (64 bits). Funciona com qualquer celular que tenha navegador.</p>
     <a class="tecla tecla-clara" href={LINK_DOWNLOAD}><Icone nome="baixar" class="size-5" /> Baixar para Windows</a>
-    <p class="mt-4 text-sm text-[#a39d90]">Aperto-windows.zip · versão {VERSAO} · {TAMANHO}</p>
+    <p class="mt-4 text-sm text-[#a39d90]">Instalador · versão {VERSAO} · {TAMANHO} · se atualiza sozinho</p>
+    <p class="mt-2 text-sm text-[#a39d90]">Prefere sem instalar? <a class="text-papel underline underline-offset-4" href={LINK_PORTATIL}>Baixe a versão portátil (.zip)</a>.</p>
   </div>
   <div class="rounded-[18px] bg-[#24211a] p-7">
     <h3>Na primeira vez</h3>
     <ol class="mt-3.5 grid list-decimal gap-2.5 pl-5 text-[15px] text-[#c9c3b6] [&_b]:text-papel">
-      <li>Descompacte o zip numa pasta (ex.: Documentos).</li>
-      <li>Abra o <b>Aperto.exe</b>.</li>
+      <li>Abra o <b>Aperto-Setup.exe</b> e siga o instalador (não pede senha de administrador). Na versão portátil: descompacte o zip numa pasta e abra o <b>Aperto.exe</b>.</li>
       <li>Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O aviso aparece porque o Apertô ainda não tem assinatura digital paga.</li>
     </ol>
   </div>

@@ -1,7 +1,10 @@
 // Dados que mudam a cada versão: troque aqui e vale para o site todo.
 export const VERSAO = '0.5.0';
-export const TAMANHO = '144 MB';
-export const LINK_DOWNLOAD = 'https://github.com/VitorGHDO/aperto-site/releases/latest/download/Aperto-windows.zip';
+export const TAMANHO = '106 MB'; // do instalador (Aperto-Setup.exe)
+// Botão principal: o instalador (aparece em "Aplicativos instalados", com desinstalador)
+export const LINK_DOWNLOAD = 'https://github.com/VitorGHDO/aperto-site/releases/latest/download/Aperto-Setup.exe';
+// Opção portátil: o .zip, para quem prefere não instalar
+export const LINK_PORTATIL = 'https://github.com/VitorGHDO/aperto-site/releases/latest/download/Aperto-windows.zip';
 
 // Junta o caminho base do site (/aperto-site) com um arquivo da pasta public/
 export const caminho = (arquivo: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${arquivo}`;
